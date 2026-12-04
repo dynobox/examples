@@ -35,7 +35,7 @@ export default defineDyno({
     },
     {
       id: "antigravity",
-      model: "gemini-3.8-flash-low",
+      model: "gemini-4-hydrogen-low",
       permissionMode: "dangerous",
     },
   ],

@@ -18,7 +18,7 @@ export default defineDyno({
     { id: "cursor", model: "composer-2.5", permissionMode: "dangerous" },
     {
       id: "antigravity",
-      model: "gemini-3.8-flash-low",
+      model: "gemini-4-hydrogen-low",
       permissionMode: "dangerous",
     },
     {
