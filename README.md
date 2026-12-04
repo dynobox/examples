@@ -25,6 +25,7 @@ Dynos live under `.agents/skills/<skill>/dyno/`.
 
 | Skill | Dynobox features illustrated |
 | --- | --- |
+| [diagram-bhk-dev](https://diagram.bhk.dev/SKILL.md) | `httpMocks` handler for a public JSON API with sentinel hashes, multiline JSON escaping, direct no-auth publishing, 503 error surfacing, and trimming >50,000-character input. |
 | [extract-design-system](https://github.com/arvindrk/extract-design-system) | A native CLI handler supplies extraction files; command and artifact assertions check the workflow and preserve existing styles. |
 | [hunk-review](https://github.com/modem-dev/hunk/tree/main/skills/hunk-review) | Static and handler CLI mocks, ordered command calls, and `anyOf` for alternative comment commands. |
 | [obsidian-markdown](https://github.com/kepano/obsidian-skills) | File creation, content checks, alternative valid embed paths, and unchanged source fixtures. |

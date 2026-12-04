@@ -1,0 +1,5 @@
+flowchart TD
+  Client["Web \"Client\""] --> Gateway["API \"Gateway\""]
+  Gateway --> Auth["Auth Service"]
+  Gateway --> Orders["Orders API"]
+  Orders --> DB[("Primary DB")]
