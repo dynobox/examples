@@ -21,9 +21,10 @@ export const BASE_URL = "https://diagram.bhk.dev";
 export const MAX_CODE_LENGTH = 50_000;
 
 // Sentinel 16-char lowercase hex hashes returned by the mock API.
-// Because they are synthetic, an agent can only report them by parsing the real API response.
+// None is the hash of the diagram under test, so an agent can only report them by parsing the API response.
 export const HASHES = {
-  multiline: "e4c9a10b72d5f831",
+  // This one opens a real diagram. Take a look.
+  multiline: "49dd9c8af403ab80",
   cached: "7a3f9c01b4e82d56",
   shortened: "91b4e2f0c83a6d17",
 };
