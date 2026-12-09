@@ -1,3 +1,20 @@
+/**
+ * Mock handler for the `rex` CLI (guide captured from `rex 0.1.0-preview.25`).
+ *
+ * Purpose:
+ * This module lets Dynobox test the `rex` skill without a live Rex server,
+ * connected desktop app, or remote SSH host.
+ *
+ * How it works:
+ * 1. `createRexMock()` returns a Dynobox `cliMocks` handler for the `rex` binary.
+ * 2. The handler strips global flags (`-S`, `-C`, `--timeout`, `--color`) before
+ *    it dispatches each subcommand.
+ * 3. For `rex __internal skill`, the handler returns the local `rex-guide.md` file
+ *    (or exits with code 1 when `legacyCli: true` is set).
+ * 4. Other subcommands return fixed JSON fixtures and reject invalid usage, such as
+ *    unknown host labels, remote `run` without `-s`, `api call` without `-s`,
+ *    `session.select` with a block ID, or `server install` without `--yes`.
+ */
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
