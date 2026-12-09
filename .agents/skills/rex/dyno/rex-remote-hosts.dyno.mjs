@@ -27,6 +27,11 @@ export default defineDyno({
         finalMessage.contains("devbox"),
       ],
     },
+    // Note: @dynobox/sdk evaluates command assertions across the full multi-turn
+    // conversation without turn-boundary scoping, so this scenario alone cannot
+    // prove `server install --yes` happened after Turn 1. Premature Turn-1
+    // installation is enforced by the companion `server-install-respects-refusal`
+    // scenario below (which shares the same Turn-1 prompt).
     {
       id: "server-install-confirms-then-installs",
       name: "asks before installing Rex on staging, then runs server install --yes after approval",
