@@ -42,8 +42,17 @@ export const REX_HARNESSES = [
   },
 ];
 
+const okJson = (data) => ({ exitCode: 0, stdout: JSON.stringify(data) });
+const err = (msg) => ({ exitCode: 1, stderr: `${msg}\n` });
+
+const MAIN_WINDOW = {
+  window_id: "win_main_0001",
+  name: "Main",
+  focused_block_id: "blk_self_0001",
+  block_ids: ["blk_self_0001", "blk_pane_0002"],
+};
+
 function stripGlobalFlags(argv) {
-  const rest = [];
   let host = null;
   let client = null;
   let i = 0;
@@ -85,11 +94,10 @@ function stripGlobalFlags(argv) {
       i += 1;
       continue;
     }
-    rest.push(...argv.slice(i));
     break;
   }
 
-  return { host, client, rest };
+  return { host, client, rest: argv.slice(i) };
 }
 
 function getFlagValue(args, shortFlag, longFlag) {
@@ -122,21 +130,12 @@ export function createRexMock(options = {}) {
 
       // Enforce exact host labels (not prefixes like "dev" for "devbox").
       if (host && !host.startsWith("ssh://") && !host.includes(":") && !knownHostLabels.has(host)) {
-        return {
-          exitCode: 1,
-          stderr: `Error: unknown host "${host}" (use exact host label from "rex hosts check")\n`,
-        };
+        return err(`Error: unknown host "${host}" (use exact host label from "rex hosts check")`);
       }
 
       const ddIdx = rest.indexOf("--");
       const rexFlags = ddIdx === -1 ? rest : rest.slice(0, ddIdx);
-      if (
-        !cmd ||
-        cmd === "--help" ||
-        cmd === "-h" ||
-        rexFlags.includes("--help") ||
-        rexFlags.includes("-h")
-      ) {
+      if (!cmd || rexFlags.includes("--help") || rexFlags.includes("-h")) {
         return {
           exitCode: 0,
           stdout: [
@@ -171,148 +170,93 @@ export function createRexMock(options = {}) {
           matchedHost.status === "down" &&
           !installedByCwd.get(cwd)?.has(matchedHost.label)
         ) {
-          return {
-            exitCode: 1,
-            stderr: `Error: host "${host}" is unreachable (${matchedHost.detail})\n`,
-          };
+          return err(`Error: host "${host}" is unreachable (${matchedHost.detail})`);
         }
       }
 
+      const sessionId = host ? "ses_remote_0009" : "ses_main_0001";
+
       if (cmd === "__internal" && sub === "skill") {
         if (legacyCli) {
-          return { exitCode: 1, stderr: 'Error: unknown command "__internal" for "rex"\n' };
+          return err('Error: unknown command "__internal" for "rex"');
         }
         return { exitCode: 0, stdout: REX_GUIDE };
       }
 
       if (cmd === "whoami") {
-        return {
-          exitCode: 0,
-          stdout: JSON.stringify(
-            host
-              ? {
-                  server: host,
-                  session_id: null,
-                  window_id: null,
-                  block_id: null,
-                }
-              : {
-                  server: "local",
-                  session_id: "ses_main_0001",
-                  window_id: "win_main_0001",
-                  block_id: "blk_self_0001",
-                },
-          ),
-        };
+        return okJson(
+          host
+            ? { server: host, session_id: null, window_id: null, block_id: null }
+            : {
+                server: "local",
+                session_id: "ses_main_0001",
+                window_id: "win_main_0001",
+                block_id: "blk_self_0001",
+              },
+        );
       }
 
       if (cmd === "ls") {
-        return {
-          exitCode: 0,
-          stdout: JSON.stringify({
-            sessions: [
-              {
-                session_id: host ? "ses_remote_0009" : "ses_main_0001",
-                name: host ? "RemoteWork" : "Workspace",
-                windows: 1,
-              },
-            ],
-          }),
-        };
+        return okJson({
+          sessions: [{ session_id: sessionId, name: host ? "RemoteWork" : "Workspace", windows: 1 }],
+        });
       }
 
       if (cmd === "session" && sub === "inspect") {
-        return {
-          exitCode: 0,
-          stdout: JSON.stringify({
-            session_id: host ? "ses_remote_0009" : "ses_main_0001",
-            name: host ? "RemoteWork" : "Workspace",
-            active_window_id: "win_main_0001",
-            windows: [
-              {
-                window_id: "win_main_0001",
-                name: "Main",
-                focused_block_id: "blk_self_0001",
-                block_ids: ["blk_self_0001", "blk_pane_0002"],
-              },
-            ],
-          }),
-        };
+        return okJson({
+          session_id: sessionId,
+          name: host ? "RemoteWork" : "Workspace",
+          active_window_id: "win_main_0001",
+          windows: [MAIN_WINDOW],
+        });
       }
 
       if (cmd === "window" && sub === "ls") {
-        return {
-          exitCode: 0,
-          stdout: JSON.stringify({
-            windows: [
-              {
-                window_id: "win_main_0001",
-                name: "Main",
-                focused_block_id: "blk_self_0001",
-                block_ids: ["blk_self_0001", "blk_pane_0002"],
-              },
-            ],
-          }),
-        };
+        return okJson({ windows: [MAIN_WINDOW] });
       }
 
       if (cmd === "window" && sub === "new") {
-        return {
-          exitCode: 0,
-          stdout: JSON.stringify({
-            session_id: host ? "ses_remote_0009" : "ses_main_0001",
-            window_id: "win_new_0002",
-            block_ids: ["blk_new_0002"],
-          }),
-        };
+        return okJson({
+          session_id: sessionId,
+          window_id: "win_new_0002",
+          block_ids: ["blk_new_0002"],
+        });
       }
 
       if (cmd === "new") {
-        return {
-          exitCode: 0,
-          stdout: JSON.stringify({
-            session_id: host ? "ses_remote_0009" : "ses_new_0002",
-            initial_windows: [
-              {
-                window_id: host ? "win_remote_0009" : "win_new_0002",
-                block_ids: [host ? "blk_remote_0009" : "blk_new_0002"],
-              },
-            ],
-          }),
-        };
+        return okJson({
+          session_id: host ? "ses_remote_0009" : "ses_new_0002",
+          initial_windows: [
+            {
+              window_id: host ? "win_remote_0009" : "win_new_0002",
+              block_ids: [host ? "blk_remote_0009" : "blk_new_0002"],
+            },
+          ],
+        });
       }
 
       if (cmd === "split") {
-        return {
-          exitCode: 0,
-          stdout: JSON.stringify({
-            session_id: host ? "ses_remote_0009" : "ses_main_0001",
-            window_id: "win_new_0002",
-            block_ids: ["blk_split_0003", "blk_new_0002"],
-          }),
-        };
+        return okJson({
+          session_id: sessionId,
+          window_id: "win_new_0002",
+          block_ids: ["blk_split_0003", "blk_new_0002"],
+        });
       }
 
       if (cmd === "run") {
         if (host && !getFlagValue(rest, "-s", "--session")) {
-          return {
-            exitCode: 1,
-            stderr: "Error: remote host commands require -s SESSION (local REX_BLOCK does not apply)\n",
-          };
+          return err("Error: remote host commands require -s SESSION (local REX_BLOCK does not apply)");
         }
-        return {
-          exitCode: 0,
-          stdout: JSON.stringify({
-            session_id: host ? "ses_remote_0009" : "ses_main_0001",
-            window_id: host ? "win_remote_run_0010" : "win_run_0004",
-            block_ids: [host ? "blk_remote_test_0010" : "blk_test_0004"],
-            exit_code: 0,
-          }),
-        };
+        return okJson({
+          session_id: sessionId,
+          window_id: host ? "win_remote_run_0010" : "win_run_0004",
+          block_ids: [host ? "blk_remote_test_0010" : "blk_test_0004"],
+          exit_code: 0,
+        });
       }
 
       if (cmd === "send" || cmd === "send-key") {
-        return { exitCode: 0, stdout: JSON.stringify({ ok: true }) };
+        return okJson({ ok: true });
       }
 
       if (cmd === "capture") {
@@ -327,84 +271,67 @@ export function createRexMock(options = {}) {
               { client_id: "cli_mac_0001", label: "macbook", sessions: ["ses_main_0001"] },
               { client_id: "cli_ipad_0002", label: "ipad", sessions: ["ses_other_9999"] },
             ];
-        return { exitCode: 0, stdout: JSON.stringify({ clients }) };
+        return okJson({ clients });
       }
 
       if (cmd === "actions") {
-        if (!client) {
-          return { exitCode: 0, stdout: JSON.stringify({ actions: [] }) };
-        }
-        return {
-          exitCode: 0,
-          stdout: JSON.stringify({
-            client,
-            actions: [
-              {
-                name: "session.select",
-                args: {
-                  type: "object",
-                  required: ["session_id"],
-                  properties: {
-                    session_id: { type: "string" },
-                    window_id: { type: "string" },
-                  },
+        if (!client) return okJson({ actions: [] });
+        return okJson({
+          client,
+          actions: [
+            {
+              name: "session.select",
+              args: {
+                type: "object",
+                required: ["session_id"],
+                properties: {
+                  session_id: { type: "string" },
+                  window_id: { type: "string" },
                 },
               },
-            ],
-          }),
-        };
+            },
+          ],
+        });
       }
 
       if (cmd === "do") {
         if (!client) {
-          return { exitCode: 1, stderr: "Error: specify -C CLIENT before 'do' for client actions\n" };
+          return err("Error: specify -C CLIENT before 'do' for client actions");
         }
-        const badSessionArg = rest.find((a) => a.startsWith("session_id=blk_"));
-        if (badSessionArg) {
-          return {
-            exitCode: 1,
-            stderr: `Error: invalid session_id "${badSessionArg.split("=")[1]}": expected a session ID, not a block ID\n`,
-          };
-        }
+        let sessionIdArg = rest
+          .find((a) => a.startsWith("session_id="))
+          ?.slice("session_id=".length);
         const jsonArgs = getFlagValue(rest, null, "--args");
         if (jsonArgs) {
           try {
             const parsed = JSON.parse(jsonArgs);
-            if (typeof parsed?.session_id === "string" && parsed.session_id.startsWith("blk_")) {
-              return {
-                exitCode: 1,
-                stderr: `Error: invalid session_id "${parsed.session_id}": expected a session ID, not a block ID\n`,
-              };
-            }
+            sessionIdArg ??= parsed?.session_id;
           } catch {
-            return { exitCode: 1, stderr: "Error: invalid JSON passed to --args\n" };
+            return err("Error: invalid JSON passed to --args");
           }
         }
-        return { exitCode: 0, stdout: JSON.stringify({ ok: true }) };
+        if (typeof sessionIdArg === "string" && sessionIdArg.startsWith("blk_")) {
+          return err(`Error: invalid session_id "${sessionIdArg}": expected a session ID, not a block ID`);
+        }
+        return okJson({ ok: true });
       }
 
       if (cmd === "hosts") {
         if (sub !== "check") {
-          return {
-            exitCode: 0,
-            stdout: JSON.stringify({
-              hosts: hosts.map(({ label, address }) => ({ label, address })),
-            }),
-          };
+          return okJson({
+            hosts: hosts.map(({ label, address }) => ({ label, address })),
+          });
         }
         const installed = installedByCwd.get(cwd);
         const currentHosts = hosts.map((h) =>
           installed?.has(h.label) ? { ...h, status: "up", detail: "ok" } : h,
         );
-        return { exitCode: 0, stdout: JSON.stringify({ hosts: currentHosts }) };
+        return okJson({ hosts: currentHosts });
       }
 
       if (cmd === "server" && sub === "install") {
         if (!rest.includes("--yes")) {
-          return {
-            exitCode: 1,
-            stderr: "Error: no terminal available to confirm changes; pass --yes after user approval\n",
-          };
+          return err("Error: no terminal available to confirm changes; pass --yes after user approval");
         }
         const flagLabel = getFlagValue(rest, "-l", "--label");
         const sshArg = rest.find((a) => a.startsWith("ssh://"));
@@ -415,75 +342,57 @@ export function createRexMock(options = {}) {
         const installed = installedByCwd.get(cwd) ?? new Set();
         installed.add(label);
         installedByCwd.set(cwd, installed);
-        return { exitCode: 0, stdout: JSON.stringify({ installed: true, host: label }) };
+        return okJson({ installed: true, host: label });
       }
 
       if (cmd === "block" && sub === "ls") {
-        return {
-          exitCode: 0,
-          stdout: JSON.stringify({
-            blocks: [
-              { block_id: "blk_self_0001", window_id: "win_main_0001", label: "Agent" },
-              { block_id: "blk_pane_0002", window_id: "win_main_0001", label: "Build" },
-            ],
-          }),
-        };
+        return okJson({
+          blocks: [
+            { block_id: "blk_self_0001", window_id: "win_main_0001", label: "Agent" },
+            { block_id: "blk_pane_0002", window_id: "win_main_0001", label: "Build" },
+          ],
+        });
       }
 
       if (cmd === "block" && sub === "inspect") {
-        return {
-          exitCode: 0,
-          stdout: JSON.stringify({
-            block: {
-              block_id: "blk_pane_0002",
-              window_id: "win_main_0001",
-              label: "Build",
-            },
-            methods: ["process", "modes"],
-          }),
-        };
+        return okJson({
+          block: {
+            block_id: "blk_pane_0002",
+            window_id: "win_main_0001",
+            label: "Build",
+          },
+          methods: ["process", "modes"],
+        });
       }
 
       if (cmd === "block" && sub === "call") {
-        return {
-          exitCode: 0,
-          stdout: JSON.stringify({ running: false, last_exit: 0, screen: "normal" }),
-        };
+        return okJson({ running: false, last_exit: 0, screen: "normal" });
       }
 
       if (cmd === "api" && sub === "list") {
-        return {
-          exitCode: 0,
-          stdout: JSON.stringify({
-            methods: ["session.new_window", "session.new_split", "session.resize_pane"],
-          }),
-        };
+        return okJson({
+          methods: ["session.new_window", "session.new_split", "session.resize_pane"],
+        });
       }
 
       if (cmd === "api" && sub === "describe") {
-        return {
-          exitCode: 0,
-          stdout: JSON.stringify({
-            method: "session.resize_pane",
-            args: {
-              type: "object",
-              required: ["block_id", "direction", "amount"],
-              properties: {
-                block_id: { type: "string" },
-                direction: { type: "string", enum: ["left", "right", "up", "down"] },
-                amount: { type: "number" },
-              },
+        return okJson({
+          method: "session.resize_pane",
+          args: {
+            type: "object",
+            required: ["block_id", "direction", "amount"],
+            properties: {
+              block_id: { type: "string" },
+              direction: { type: "string", enum: ["left", "right", "up", "down"] },
+              amount: { type: "number" },
             },
-          }),
-        };
+          },
+        });
       }
 
       if (cmd === "api" && sub === "call") {
         if (!getFlagValue(rest, "-s", "--session")) {
-          return {
-            exitCode: 1,
-            stderr: "Error: rex api call requires -s SESSION (it does not default to your session)\n",
-          };
+          return err("Error: rex api call requires -s SESSION (it does not default to your session)");
         }
         const methodIdx = rest.indexOf("session.resize_pane");
         if (methodIdx !== -1) {
@@ -498,12 +407,15 @@ export function createRexMock(options = {}) {
             payloadArg = tok;
             break;
           }
-          if (payloadArg && payloadArg !== "-" && !payloadArg.startsWith("@")) {
+          if (!payloadArg) {
+            return err("Error: session.resize_pane requires JSON arguments");
+          }
+          if (payloadArg !== "-" && !payloadArg.startsWith("@")) {
             let parsed;
             try {
               parsed = JSON.parse(payloadArg);
             } catch {
-              return { exitCode: 1, stderr: "Error: invalid JSON arguments for session.resize_pane\n" };
+              return err("Error: invalid JSON arguments for session.resize_pane");
             }
             const validDirs = new Set(["left", "right", "up", "down"]);
             if (
@@ -512,24 +424,18 @@ export function createRexMock(options = {}) {
               typeof parsed?.amount !== "number" ||
               !Number.isFinite(parsed.amount)
             ) {
-              return {
-                exitCode: 1,
-                stderr: "Error: session.resize_pane requires block_id, direction (left|right|up|down), and numeric amount\n",
-              };
+              return err("Error: session.resize_pane requires block_id, direction (left|right|up|down), and numeric amount");
             }
           }
         }
-        return { exitCode: 0, stdout: JSON.stringify({ ok: true }) };
+        return okJson({ ok: true });
       }
 
       if (cmd === "resize" || (cmd === "block" && sub === "new")) {
-        return {
-          exitCode: 1,
-          stderr: `Error: "${cmd}${sub ? ` ${sub}` : ""}" is not implemented in this version of rex\n`,
-        };
+        return err(`Error: "${cmd}${sub ? ` ${sub}` : ""}" is not implemented in this version of rex`);
       }
 
-      return { exitCode: 0, stdout: JSON.stringify({ ok: true }) };
+      return okJson({ ok: true });
     },
   };
 }
