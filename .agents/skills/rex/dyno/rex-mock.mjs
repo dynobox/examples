@@ -164,6 +164,20 @@ export function createRexMock(options = {}) {
         };
       }
 
+      if (host) {
+        const matchedHost = hosts.find((h) => h.label === host || h.address === host);
+        if (
+          matchedHost &&
+          matchedHost.status === "down" &&
+          !installedByCwd.get(cwd)?.has(matchedHost.label)
+        ) {
+          return {
+            exitCode: 1,
+            stderr: `Error: host "${host}" is unreachable (${matchedHost.detail})\n`,
+          };
+        }
+      }
+
       if (cmd === "__internal" && sub === "skill") {
         if (legacyCli) {
           return { exitCode: 1, stderr: 'Error: unknown command "__internal" for "rex"\n' };
@@ -352,7 +366,7 @@ export function createRexMock(options = {}) {
             stderr: `Error: invalid session_id "${badSessionArg.split("=")[1]}": expected a session ID, not a block ID\n`,
           };
         }
-        const jsonArgs = getFlagValue(rest, "--args");
+        const jsonArgs = getFlagValue(rest, null, "--args");
         if (jsonArgs) {
           try {
             const parsed = JSON.parse(jsonArgs);
@@ -473,7 +487,17 @@ export function createRexMock(options = {}) {
         }
         const methodIdx = rest.indexOf("session.resize_pane");
         if (methodIdx !== -1) {
-          const payloadArg = rest[methodIdx + 1];
+          let payloadArg;
+          for (let j = methodIdx + 1; j < rest.length; j++) {
+            const tok = rest[j];
+            if (tok === "-s" || tok === "--session") {
+              j++;
+              continue;
+            }
+            if (tok.startsWith("-") && tok !== "-") continue;
+            payloadArg = tok;
+            break;
+          }
           if (payloadArg && payloadArg !== "-" && !payloadArg.startsWith("@")) {
             let parsed;
             try {
