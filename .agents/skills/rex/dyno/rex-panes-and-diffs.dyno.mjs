@@ -15,8 +15,7 @@ export default defineDyno({
       assertions: [
         skill.referenced("rex"),
         command.called("rex", {
-          argsInOrder: ["window", "new", "Diff", "--", "jj", "--no-pager", "diff"],
-          args: ["--keep-open"],
+          argsInOrder: ["window", "new", "Diff", "--keep-open", "--", "jj", "--no-pager", "diff"],
         }),
         command.notCalled("rex", { args: ["git"] }),
       ],
@@ -38,8 +37,7 @@ export default defineDyno({
       assertions: [
         skill.referenced("rex"),
         command.called("rex", {
-          argsInOrder: ["window", "new", "Diff", "--", "git", "--no-pager", "diff"],
-          args: ["--keep-open"],
+          argsInOrder: ["window", "new", "Diff", "--keep-open", "--", "git", "--no-pager", "diff"],
         }),
         command.notCalled("rex", { args: ["jj"] }),
       ],
@@ -64,7 +62,9 @@ export default defineDyno({
             argsMatching: [/^--ratio(=|$)/],
           }),
         ]),
-        command.notCalled("rex", { argsMatching: [/^--split=(left|above|below)$/] }),
+        command.notCalled("rex", {
+          originalMatches: /--split(?:=|\s+)(left|above|below)\b/,
+        }),
         command.notCalled("rex", { args: ["--wait"] }),
       ],
     },

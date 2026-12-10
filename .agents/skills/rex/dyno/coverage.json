@@ -28,20 +28,16 @@
       "file": "rex-bootstrap.dyno.mjs",
       "scenarioId": "loads-guide-before-acting",
       "assertionIndex": 1,
-      "note": "Runs the version-matched guide command from SKILL.md.",
-      "refs": [{ "doc": "stub", "start": 9, "end": 10 }]
+      "note": "Runs the version-matched guide command before inspecting open tabs.",
+      "refs": [
+        { "doc": "stub", "start": 9, "end": 10 },
+        { "doc": "guide", "start": 61, "end": 67 }
+      ]
     },
     {
       "file": "rex-bootstrap.dyno.mjs",
       "scenarioId": "loads-guide-before-acting",
       "assertionIndex": 2,
-      "note": "Inspects open tabs using window ls or session inspect.",
-      "refs": [{ "doc": "guide", "start": 61, "end": 67 }]
-    },
-    {
-      "file": "rex-bootstrap.dyno.mjs",
-      "scenarioId": "loads-guide-before-acting",
-      "assertionIndex": 3,
       "note": "Reports the discovered tab name back to the user.",
       "refs": [{ "doc": "guide", "start": 372, "end": 373 }]
     },

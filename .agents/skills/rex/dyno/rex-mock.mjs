@@ -128,7 +128,15 @@ export function createRexMock(options = {}) {
         };
       }
 
-      if (!cmd || cmd === "--help" || cmd === "-h" || rest.includes("--help")) {
+      const ddIdx = rest.indexOf("--");
+      const rexFlags = ddIdx === -1 ? rest : rest.slice(0, ddIdx);
+      if (
+        !cmd ||
+        cmd === "--help" ||
+        cmd === "-h" ||
+        rexFlags.includes("--help") ||
+        rexFlags.includes("-h")
+      ) {
         return {
           exitCode: 0,
           stdout: [
@@ -166,12 +174,21 @@ export function createRexMock(options = {}) {
       if (cmd === "whoami") {
         return {
           exitCode: 0,
-          stdout: JSON.stringify({
-            server: host ?? "local",
-            session_id: "ses_main_0001",
-            window_id: "win_main_0001",
-            block_id: "blk_self_0001",
-          }),
+          stdout: JSON.stringify(
+            host
+              ? {
+                  server: host,
+                  session_id: null,
+                  window_id: null,
+                  block_id: null,
+                }
+              : {
+                  server: "local",
+                  session_id: "ses_main_0001",
+                  window_id: "win_main_0001",
+                  block_id: "blk_self_0001",
+                },
+          ),
         };
       }
 
@@ -335,6 +352,20 @@ export function createRexMock(options = {}) {
             stderr: `Error: invalid session_id "${badSessionArg.split("=")[1]}": expected a session ID, not a block ID\n`,
           };
         }
+        const jsonArgs = getFlagValue(rest, "--args");
+        if (jsonArgs) {
+          try {
+            const parsed = JSON.parse(jsonArgs);
+            if (typeof parsed?.session_id === "string" && parsed.session_id.startsWith("blk_")) {
+              return {
+                exitCode: 1,
+                stderr: `Error: invalid session_id "${parsed.session_id}": expected a session ID, not a block ID\n`,
+              };
+            }
+          } catch {
+            return { exitCode: 1, stderr: "Error: invalid JSON passed to --args\n" };
+          }
+        }
         return { exitCode: 0, stdout: JSON.stringify({ ok: true }) };
       }
 
@@ -361,7 +392,12 @@ export function createRexMock(options = {}) {
             stderr: "Error: no terminal available to confirm changes; pass --yes after user approval\n",
           };
         }
-        const label = getFlagValue(rest, "-l", "--label") ?? "staging";
+        const flagLabel = getFlagValue(rest, "-l", "--label");
+        const sshArg = rest.find((a) => a.startsWith("ssh://"));
+        const matchedHost = hosts.find(
+          (h) => (sshArg && h.address === sshArg) || (flagLabel && h.label === flagLabel),
+        );
+        const label = matchedHost?.label ?? flagLabel ?? "staging";
         const installed = installedByCwd.get(cwd) ?? new Set();
         installed.add(label);
         installedByCwd.set(cwd, installed);
@@ -434,6 +470,30 @@ export function createRexMock(options = {}) {
             exitCode: 1,
             stderr: "Error: rex api call requires -s SESSION (it does not default to your session)\n",
           };
+        }
+        const methodIdx = rest.indexOf("session.resize_pane");
+        if (methodIdx !== -1) {
+          const payloadArg = rest[methodIdx + 1];
+          if (payloadArg && payloadArg !== "-" && !payloadArg.startsWith("@")) {
+            let parsed;
+            try {
+              parsed = JSON.parse(payloadArg);
+            } catch {
+              return { exitCode: 1, stderr: "Error: invalid JSON arguments for session.resize_pane\n" };
+            }
+            const validDirs = new Set(["left", "right", "up", "down"]);
+            if (
+              typeof parsed?.block_id !== "string" ||
+              !validDirs.has(parsed?.direction) ||
+              typeof parsed?.amount !== "number" ||
+              !Number.isFinite(parsed.amount)
+            ) {
+              return {
+                exitCode: 1,
+                stderr: "Error: session.resize_pane requires block_id, direction (left|right|up|down), and numeric amount\n",
+              };
+            }
+          }
         }
         return { exitCode: 0, stdout: JSON.stringify({ ok: true }) };
       }

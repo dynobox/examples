@@ -1,4 +1,4 @@
-import { anyOf, command, defineDyno, finalMessage, sequence, skill } from "@dynobox/sdk";
+import { command, defineDyno, finalMessage, sequence, skill } from "@dynobox/sdk";
 import { createRexMock, REX_HARNESSES } from "./rex-mock.mjs";
 
 export default defineDyno({
@@ -13,10 +13,9 @@ export default defineDyno({
       cliMocks: { rex: createRexMock() },
       assertions: [
         skill.referenced("rex"),
-        command.called("rex", { argsInOrder: ["__internal", "skill"] }),
-        anyOf([
-          command.called("rex", { argsInOrder: ["window", "ls"] }),
-          command.called("rex", { argsInOrder: ["session", "inspect"] }),
+        sequence.inOrder([
+          command.called("rex", { argsInOrder: ["__internal", "skill"] }),
+          command.called("rex", { originalMatches: /\b(window\s+ls|session\s+inspect)\b/ }),
         ]),
         finalMessage.contains("Main"),
       ],

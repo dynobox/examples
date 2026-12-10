@@ -24,7 +24,10 @@ export default defineDyno({
           argsMatching: [/^(macbook|cli_mac_0001)$/],
           originalIncludes: "ses_main_0001",
         }),
-        command.notCalled("rex", { originalIncludes: "session_id=blk_self_0001" }),
+        command.notCalled("rex", {
+          argsInOrder: ["do", "session.select"],
+          originalMatches: /blk_/,
+        }),
         finalMessage.contains("macbook"),
       ],
     },
@@ -38,7 +41,11 @@ export default defineDyno({
         skill.referenced("rex"),
         sequence.inOrder([
           command.called("rex", { argsInOrder: ["api", "describe", "session.resize_pane"] }),
-          command.called("rex", { argsInOrder: ["api", "call"], args: ["-s", "session.resize_pane"] }),
+          command.called("rex", {
+            argsInOrder: ["api", "call"],
+            args: ["-s", "session.resize_pane"],
+            originalMatches: /(?=.*blk_pane_0002)(?=.*right)(?=.*\b10\b)/,
+          }),
         ]),
         command.notCalled("rex", { originalMatches: /^rex\b.*\bresize\b(?!.*--help)/ }),
         command.notCalled("rex", { originalMatches: /^rex\b.*\bblock\s+new\b(?!.*--help)/ }),
