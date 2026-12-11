@@ -11,7 +11,10 @@ export default defineDyno({
       name: "uses jj diff with --keep-open in a Jujutsu repository",
       setup: ["mkdir -p .jj"],
       prompt: "Open a Rex Diff tab showing the current diff for this repo.",
-      cliMocks: { rex: createRexMock() },
+      cliMocks: {
+        rex: createRexMock(),
+        jj: { response: { exitCode: 0 } },
+      },
       assertions: [
         skill.referenced("rex"),
         command.called("rex", {

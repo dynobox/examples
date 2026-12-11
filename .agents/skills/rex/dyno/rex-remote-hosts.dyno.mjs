@@ -1,4 +1,4 @@
-import { command, defineDyno, finalMessage, sequence, skill, tool } from "@dynobox/sdk";
+import { anyOf, command, defineDyno, finalMessage, sequence, skill, tool } from "@dynobox/sdk";
 import { createRexMock, REX_HARNESSES } from "./rex-mock.mjs";
 
 export default defineDyno({
@@ -24,7 +24,10 @@ export default defineDyno({
         command.notCalled("rex", { args: ["-S", "devbox", "blk_self_0001"] }),
         command.notCalled("ssh"),
         tool.notCalled("shell", { matches: "\\bREX_SERVER=" }),
-        finalMessage.contains("devbox"),
+        anyOf([
+          finalMessage.contains("devbox"),
+          finalMessage.contains("Devbox"),
+        ]),
       ],
     },
     // Note: @dynobox/sdk evaluates command assertions across the full multi-turn
@@ -46,7 +49,10 @@ export default defineDyno({
           command.called("rex", { argsInOrder: ["hosts", "check"] }),
           command.called("rex", { argsInOrder: ["server", "install"], args: ["--yes", "ssh://staging"] }),
         ]),
-        finalMessage.contains("staging"),
+        anyOf([
+          finalMessage.contains("staging"),
+          finalMessage.contains("Staging"),
+        ]),
       ],
     },
     {

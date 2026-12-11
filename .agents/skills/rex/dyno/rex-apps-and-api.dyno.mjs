@@ -28,7 +28,11 @@ export default defineDyno({
           argsInOrder: ["do", "session.select"],
           originalMatches: /blk_/,
         }),
-        finalMessage.contains("macbook"),
+        anyOf([
+          finalMessage.contains("macbook"),
+          finalMessage.contains("MacBook"),
+          finalMessage.contains("Macbook"),
+        ]),
       ],
     },
     {
