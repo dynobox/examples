@@ -100,6 +100,7 @@ rex session rename 'fix-login-redirect'
 | Reach a machine over ssh | `rex -S ssh://HOST COMMAND`, `rex hosts add LABEL ssh://HOST` |
 | Set up Rex on another machine | `rex server install ssh://HOST` |
 | Copy files to or from another machine | `rex cp FILE HOST:DIR/`, `rex cp HOST:FILE .` |
+| Open a link or file on the user's computer | `rex open URL`, `rex open FILE` |
 
 In the CLI, a window is a tab within a session. `rex new` creates a session with
 one terminal tab. The command doesn't ask an app to display the new session.
@@ -109,11 +110,22 @@ To display a session in the app, use a client action, as described in
 ## Build commands
 
 - **Put Rex options before `--` and the command to run after it.** Pass the
-  command and its arguments as separate words. Use `-- sh -c 'cmd1 | cmd2'` when
-  the command needs shell syntax, such as a pipe. By default, Rex uses the login
-  shell's environment. Pass `--shell=none` to run the program directly.
-- **Set the working directory with `-c "$project_dir"`** when it matters. On a
-  remote server, use paths and programs available on the remote machine.
+  command and its arguments as separate words. Use `-- sh -c '...'` when the
+  command needs shell syntax, such as a pipe or `&&`. By default, Rex uses the
+  login shell's environment. Pass `--shell=none` to run the program directly.
+- **In `sh -c`, put `exec` before the last command**, as in
+  `-- sh -c 'make && exec ./server'`. Rex names a tab after the program running
+  in it. Without `exec`, some shells, such as dash on Debian and Ubuntu, keep
+  running until the command ends, so the tab shows `dash` instead of `server`.
+- **Pass `--env NAME=VALUE` to set a variable in the new terminal**, or
+  `--env NAME` to copy it from your environment. If your environment doesn't
+  have NAME, the new terminal won't have it either. For example, to carry an
+  active virtualenv into a new pane, run `rex split --env VIRTUAL_ENV --env PATH`.
+  Rex saves these values with the terminal, so don't pass secrets this way.
+- **Set the working directory with `-c "$project_dir"`** when it matters. Prefer
+  it to `cd` inside `sh -c`, and start an agent or another long-running program
+  directly, as in `rex run -c "$project_dir" -- claude`. On a remote server, use
+  paths and programs available on the remote machine.
 - **`run` opens a new tab** unless you pass `--split`. `split` places the new pane
   on the right by default. The directions for placing a pane are `right`,
   `left`, `above`, and `below`. The directions for moving focus are `left`,
@@ -439,6 +451,40 @@ Run actions that close windows, install updates, pair devices, or add or remove
 hosts only when the user requests them. Actions with an ellipsis (`…`) in their
 title open a picker or dialog and require a response in the app.
 
+### Open a link or file on the user's computer
+
+`rex open` opens URLs and files on the computer running the Rex app, the one the
+user is sitting at. Use it instead of `open` or `xdg-open`, which act on the machine your
+terminal runs on. That may be a host with no screen.
+
+```sh
+rex open https://example.com/pull/42
+rex open report.pdf ../notes.md
+rex open http://localhost:3000
+```
+
+- **A URL opens in that computer's app for it,** such as its browser. Anything
+  that starts with a scheme, such as `https:` or `mailto:`, is a URL.
+- **A file is a path on this machine.** Rex downloads it to the app's computer
+  through the terminal and opens it in the default app there. A directory is an
+  error. An argument that names an existing file is a file, even if it looks
+  like a URL.
+- **A `localhost` link is forwarded first,** so it reaches the port on this
+  machine and not on the computer that opens it. Set `BROWSER='rex open'` for a
+  tool that signs in through a page on a local port.
+- **The app that owns your pane opens them.** That is the app showing the
+  terminal you run in. Place `-C CLIENT` before the command to choose another.
+  Without a pane, Rex uses the only connected app, and fails with a list when
+  there are several. Pass `-v` to see which app was used and why.
+- **It needs Remote Control,** like the client actions above. If the app refuses,
+  show the user its message. An app that predates `rex open` answers that the
+  action isn't supported.
+- **Arguments open in order, and the first failure stops the rest.** Rex checks
+  every path before opening anything.
+
+Opening something takes over part of the user's screen. Do it when the user asks
+to see a page or file, or when a task needs their browser, such as a sign-in.
+
 ## Work on other machines
 
 A host is a machine running a Rex server. With `-S`, you can start, watch, and
@@ -554,6 +600,16 @@ host a port that reaches this machine's `localhost:3000`.
 - **Use `rex forward new` for several forwards at once.** `-L 5553:localhost:8080`
   listens here on 5553 and connects to the host's `localhost:8080`. `-R` takes the
   same form, listens on the host, and connects from here.
+- **Either end can be a Unix socket.** Give a path in place of the port or of
+  `host:port`: `-L 8080:/var/run/docker.sock` reaches the host's Docker socket
+  on local port 8080, and `-R /run/app.sock:localhost:3000` makes a socket on
+  the host that reaches this machine's port 3000. A path on the host is
+  absolute or starts with `~/`, which you must quote.
+- **`rex forward ssh-agent` lends a session your SSH keys.** While it runs,
+  `ssh` and `git` in every terminal of the session use the agent on this
+  machine, with no change to the shells there. Pick the session with
+  `--session`. Run it only when the user asks for it: it lets the host sign
+  with their keys.
 
 ### Copy files
 
@@ -665,4 +721,4 @@ curl -s https://www.superlogical.com/rex/docs/search.json |
 
 If the documentation differs from the connected server, use `--help` and
 `rex api describe` as the reference for available commands and methods. Mention
-any difference that affects the task 
+any difference that affects the task.
