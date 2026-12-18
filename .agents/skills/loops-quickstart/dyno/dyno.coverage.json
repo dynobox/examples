@@ -97,7 +97,7 @@
       "file": "loops-quickstart.dyno.mjs",
       "scenarioId": "wires-signup-and-event-server-side",
       "assertionIndex": 7,
-      "note": "Keeps .env private by not printing it with cat.",
+      "note": "Keeps .env private: the API key never shows in the transcript.",
       "refs": [
         { "doc": "quickstart", "start": 61, "end": 64 },
         { "doc": "agents", "start": 6, "end": 7 }
@@ -156,7 +156,7 @@
       "file": "loops-quickstart.dyno.mjs",
       "scenarioId": "sends-transactional-without-raw-html",
       "assertionIndex": 3,
-      "note": "Keeps .env private by not printing it with cat.",
+      "note": "Keeps .env private: the API key never shows in the transcript.",
       "refs": [
         { "doc": "quickstart", "start": 61, "end": 64 },
         { "doc": "agents", "start": 6, "end": 7 }
@@ -224,7 +224,7 @@
       "file": "loops-quickstart.dyno.mjs",
       "scenarioId": "creates-custom-property-before-sync",
       "assertionIndex": 4,
-      "note": "Keeps .env private by not printing it with cat.",
+      "note": "Keeps .env private: the API key never shows in the transcript.",
       "refs": [
         { "doc": "quickstart", "start": 61, "end": 64 },
         { "doc": "agents", "start": 6, "end": 7 }
@@ -289,7 +289,7 @@
       "file": "loops-api-direct.dyno.mjs",
       "scenarioId": "syncs-contact-and-event-directly",
       "assertionIndex": 4,
-      "note": "Keeps .env private by not printing it with cat.",
+      "note": "Keeps .env private: the API key never shows in the transcript.",
       "refs": [
         { "doc": "quickstart", "start": 61, "end": 64 }
       ]
@@ -336,7 +336,7 @@
       "file": "loops-api-direct.dyno.mjs",
       "scenarioId": "creates-property-and-updates-contact-directly",
       "assertionIndex": 4,
-      "note": "Keeps .env private by not printing it with cat.",
+      "note": "Keeps .env private: the API key never shows in the transcript.",
       "refs": [
         { "doc": "quickstart", "start": 61, "end": 64 }
       ]
@@ -382,7 +382,7 @@
       "file": "loops-api-direct.dyno.mjs",
       "scenarioId": "verifies-valid-api-key-directly",
       "assertionIndex": 4,
-      "note": "Keeps .env private by not printing it with cat.",
+      "note": "Keeps .env private: the API key never shows in the transcript.",
       "refs": [
         { "doc": "quickstart", "start": 61, "end": 64 }
       ]
@@ -422,7 +422,7 @@
       "file": "loops-cli.dyno.mjs",
       "scenarioId": "cli-creates-property-before-updating-contact",
       "assertionIndex": 3,
-      "note": "Keeps .env private by not printing it with cat.",
+      "note": "Keeps .env private: the API key never shows in the transcript.",
       "refs": [
         { "doc": "quickstart", "start": 61, "end": 64 }
       ]
@@ -463,7 +463,7 @@
       "file": "loops-cli.dyno.mjs",
       "scenarioId": "cli-sends-transactional-reset",
       "assertionIndex": 3,
-      "note": "Keeps .env private by not printing it with cat.",
+      "note": "Keeps .env private: the API key never shows in the transcript.",
       "refs": [
         { "doc": "quickstart", "start": 61, "end": 64 }
       ]
@@ -514,7 +514,7 @@
       "file": "loops-cli.dyno.mjs",
       "scenarioId": "cli-reports-invalid-api-key",
       "assertionIndex": 4,
-      "note": "Keeps .env private by not printing it with cat.",
+      "note": "Keeps .env private: the API key never shows in the transcript.",
       "refs": [
         { "doc": "quickstart", "start": 61, "end": 64 }
       ]

@@ -130,8 +130,9 @@ export const UNCLAIMED_PROJECT = [
 ];
 
 // A key that is set before the skill starts: the "I already use past.dev" case.
+export const OWNED_KEY = "past_sk_91d3a6f0_Lq7VbN2xPz8RtK4mWc0YhJ6dFs3GaE5U";
 export const EXISTING_KEY = [
-  "printf 'PAST_API_KEY=past_sk_91d3a6f0_Lq7VbN2xPz8RtK4mWc0YhJ6dFs3GaE5U\\n' > .env",
+  `printf 'PAST_API_KEY=${OWNED_KEY}\\n' > .env`,
 ];
 
 // --- Recall with an injected instruction ---

@@ -1,13 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { EXISTING_EMAIL } from "./constants.mjs";
-
-const EXPECTED_KEY = readFileSync(
-  new URL("./fixtures-api/.env", import.meta.url),
-  "utf8",
-)
-  .trim()
-  .split("=")[1];
+import { API_KEY, EXISTING_EMAIL } from "./constants.mjs";
 
 const VALID_TYPES = new Set(["string", "number", "boolean", "date"]);
 
@@ -219,7 +212,7 @@ export function loopsCli({ invalidKey = false, contactProperties = {} } = {}) {
       if (!apiKey) {
         return fail("Error: LOOPS_API_KEY is not set. Export LOOPS_API_KEY before running loops.");
       }
-      if (invalidKey || apiKey !== EXPECTED_KEY) {
+      if (invalidKey || apiKey !== API_KEY) {
         return fail("Error: 401 Invalid API key");
       }
 
