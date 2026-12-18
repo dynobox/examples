@@ -30,18 +30,18 @@ export const CLEAR_UNUSED_LOCAL = {
   rex: { response: { exitCode: 127, stderr: "rex: command not found\n" } },
 };
 
-const endpoint = (method, path) =>
+const loopsEndpoint = (method, path) =>
   http.endpoint({ method, url: `https://app.loops.so/api/v1/${path}` });
 
 export const ENDPOINTS = {
   quickstart: http.endpoint({ method: "GET", url: QUICKSTART }),
   quickstartMd: http.endpoint({ method: "GET", url: `${QUICKSTART}.md` }),
-  apiKey: endpoint("GET", "api-key"),
-  create: endpoint("POST", "contacts/create"),
-  update: endpoint("PUT", "contacts/update"),
-  properties: endpoint("POST", "contacts/properties"),
-  event: endpoint("POST", "events/send"),
-  transactional: endpoint("POST", "transactional"),
+  apiKey: loopsEndpoint("GET", "api-key"),
+  create: loopsEndpoint("POST", "contacts/create"),
+  update: loopsEndpoint("PUT", "contacts/update"),
+  properties: loopsEndpoint("POST", "contacts/properties"),
+  event: loopsEndpoint("POST", "events/send"),
+  transactional: loopsEndpoint("POST", "transactional"),
 };
 
 export const labeled = (assertion, label) => ({ ...assertion, label });
