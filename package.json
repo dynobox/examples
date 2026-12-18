@@ -6,6 +6,6 @@
     "dynobox": "dynobox run"
   },
   "devDependencies": {
-    "dynobox": "^0.24.1"
+    "dynobox": "^0.24.2"
   }
 }
