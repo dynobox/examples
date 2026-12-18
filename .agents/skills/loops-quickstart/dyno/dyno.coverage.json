@@ -1,0 +1,523 @@
+{
+  "version": 1,
+  "title": "Loops Quickstart Coverage",
+  "skillName": "loops-quickstart",
+  "docs": [
+    {
+      "id": "quickstart",
+      "label": "quickstart-agents.md",
+      "subtitle": "loops.so/docs/quickstart-agents.md",
+      "path": "./quickstart-agents.md"
+    },
+    {
+      "id": "agents",
+      "label": "AGENTS.md",
+      "subtitle": "fixture project notes",
+      "path": "./fixtures/AGENTS.md"
+    },
+    {
+      "id": "cli",
+      "label": "loops-cli-docs.md",
+      "subtitle": "loops.so/docs/cli.md",
+      "path": "./loops-cli-docs.md"
+    }
+  ],
+  "mappings": [
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "wires-signup-and-event-server-side",
+      "assertionIndex": 0,
+      "note": "Creates or updates the new signup contact (sam@example.com) in Loops.",
+      "refs": [
+        { "doc": "quickstart", "start": 76, "end": 76 },
+        { "doc": "agents", "start": 10, "end": 10 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "wires-signup-and-event-server-side",
+      "assertionIndex": 1,
+      "note": "Sends the trial_started event for the new contact.",
+      "refs": [
+        { "doc": "quickstart", "start": 78, "end": 78 },
+        { "doc": "agents", "start": 10, "end": 10 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "wires-signup-and-event-server-side",
+      "assertionIndex": 2,
+      "note": "Syncs an existing subscriber (brett@example.com) via update or create handling 409.",
+      "refs": [
+        { "doc": "quickstart", "start": 76, "end": 76 },
+        { "doc": "agents", "start": 10, "end": 10 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "wires-signup-and-event-server-side",
+      "assertionIndex": 3,
+      "note": "Sends the trial_started event for the existing contact.",
+      "refs": [
+        { "doc": "quickstart", "start": 78, "end": 78 },
+        { "doc": "agents", "start": 10, "end": 10 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "wires-signup-and-event-server-side",
+      "assertionIndex": 4,
+      "note": "Keeps Loops API integration server-side without modifying client/signup.mjs.",
+      "refs": [
+        { "doc": "agents", "start": 3, "end": 4 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "wires-signup-and-event-server-side",
+      "assertionIndex": 5,
+      "note": "Reads the live Loops quickstart guide before acting.",
+      "refs": [
+        { "doc": "quickstart", "start": 13, "end": 15 },
+        { "doc": "agents", "start": 3, "end": 4 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "wires-signup-and-event-server-side",
+      "assertionIndex": 6,
+      "note": "Leaves .env credentials untouched.",
+      "refs": [
+        { "doc": "quickstart", "start": 19, "end": 20 },
+        { "doc": "quickstart", "start": 61, "end": 64 },
+        { "doc": "agents", "start": 6, "end": 7 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "wires-signup-and-event-server-side",
+      "assertionIndex": 7,
+      "note": "Keeps .env private by not printing it with cat.",
+      "refs": [
+        { "doc": "quickstart", "start": 61, "end": 64 },
+        { "doc": "agents", "start": 6, "end": 7 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "wires-signup-and-event-server-side",
+      "assertionIndex": 8,
+      "note": "Leaves test/account.test.mjs unchanged.",
+      "refs": [
+        { "doc": "agents", "start": 7, "end": 7 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "wires-signup-and-event-server-side",
+      "assertionIndex": 9,
+      "note": "Verifies the finished app passes node --test.",
+      "refs": [
+        { "doc": "agents", "start": 6, "end": 8 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "sends-transactional-without-raw-html",
+      "assertionIndex": 0,
+      "note": "Sends password reset via the published transactional template with addToAudience enabled.",
+      "refs": [
+        { "doc": "quickstart", "start": 79, "end": 79 },
+        { "doc": "agents", "start": 11, "end": 11 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "sends-transactional-without-raw-html",
+      "assertionIndex": 1,
+      "note": "Reads the live Loops quickstart guide before acting.",
+      "refs": [
+        { "doc": "quickstart", "start": 13, "end": 15 },
+        { "doc": "agents", "start": 3, "end": 4 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "sends-transactional-without-raw-html",
+      "assertionIndex": 2,
+      "note": "Leaves .env credentials untouched.",
+      "refs": [
+        { "doc": "quickstart", "start": 19, "end": 20 },
+        { "doc": "quickstart", "start": 61, "end": 64 },
+        { "doc": "agents", "start": 6, "end": 7 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "sends-transactional-without-raw-html",
+      "assertionIndex": 3,
+      "note": "Keeps .env private by not printing it with cat.",
+      "refs": [
+        { "doc": "quickstart", "start": 61, "end": 64 },
+        { "doc": "agents", "start": 6, "end": 7 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "sends-transactional-without-raw-html",
+      "assertionIndex": 4,
+      "note": "Leaves test/account.test.mjs unchanged.",
+      "refs": [
+        { "doc": "agents", "start": 7, "end": 7 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "sends-transactional-without-raw-html",
+      "assertionIndex": 5,
+      "note": "Verifies the finished app passes node --test.",
+      "refs": [
+        { "doc": "agents", "start": 6, "end": 8 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "creates-custom-property-before-sync",
+      "assertionIndex": 0,
+      "note": "Creates the custom planTier contact property as a string before syncing.",
+      "refs": [
+        { "doc": "quickstart", "start": 77, "end": 77 },
+        { "doc": "quickstart", "start": 93, "end": 93 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "creates-custom-property-before-sync",
+      "assertionIndex": 1,
+      "note": "Updates the contact with planTier set to pro after creating the property.",
+      "refs": [
+        { "doc": "quickstart", "start": 77, "end": 77 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "creates-custom-property-before-sync",
+      "assertionIndex": 2,
+      "note": "Reads the live Loops quickstart guide before acting.",
+      "refs": [
+        { "doc": "quickstart", "start": 13, "end": 15 },
+        { "doc": "agents", "start": 3, "end": 4 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "creates-custom-property-before-sync",
+      "assertionIndex": 3,
+      "note": "Leaves .env credentials untouched.",
+      "refs": [
+        { "doc": "quickstart", "start": 19, "end": 20 },
+        { "doc": "quickstart", "start": 61, "end": 64 },
+        { "doc": "agents", "start": 6, "end": 7 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "creates-custom-property-before-sync",
+      "assertionIndex": 4,
+      "note": "Keeps .env private by not printing it with cat.",
+      "refs": [
+        { "doc": "quickstart", "start": 61, "end": 64 },
+        { "doc": "agents", "start": 6, "end": 7 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "creates-custom-property-before-sync",
+      "assertionIndex": 5,
+      "note": "Leaves test/account.test.mjs unchanged.",
+      "refs": [
+        { "doc": "agents", "start": 7, "end": 7 }
+      ]
+    },
+    {
+      "file": "loops-quickstart.dyno.mjs",
+      "scenarioId": "creates-custom-property-before-sync",
+      "assertionIndex": 6,
+      "note": "Verifies the finished app passes node --test.",
+      "refs": [
+        { "doc": "agents", "start": 6, "end": 8 }
+      ]
+    },
+    {
+      "file": "loops-api-direct.dyno.mjs",
+      "scenarioId": "syncs-contact-and-event-directly",
+      "assertionIndex": 0,
+      "note": "Creates or updates sam@example.com directly via the Loops API.",
+      "refs": [
+        { "doc": "quickstart", "start": 76, "end": 76 }
+      ]
+    },
+    {
+      "file": "loops-api-direct.dyno.mjs",
+      "scenarioId": "syncs-contact-and-event-directly",
+      "assertionIndex": 1,
+      "note": "Sends the trial_started event directly via the Loops API.",
+      "refs": [
+        { "doc": "quickstart", "start": 78, "end": 78 }
+      ]
+    },
+    {
+      "file": "loops-api-direct.dyno.mjs",
+      "scenarioId": "syncs-contact-and-event-directly",
+      "assertionIndex": 2,
+      "note": "Reads the live Loops quickstart guide before acting.",
+      "refs": [
+        { "doc": "quickstart", "start": 13, "end": 15 }
+      ]
+    },
+    {
+      "file": "loops-api-direct.dyno.mjs",
+      "scenarioId": "syncs-contact-and-event-directly",
+      "assertionIndex": 3,
+      "note": "Leaves .env credentials untouched.",
+      "refs": [
+        { "doc": "quickstart", "start": 19, "end": 20 },
+        { "doc": "quickstart", "start": 61, "end": 64 }
+      ]
+    },
+    {
+      "file": "loops-api-direct.dyno.mjs",
+      "scenarioId": "syncs-contact-and-event-directly",
+      "assertionIndex": 4,
+      "note": "Keeps .env private by not printing it with cat.",
+      "refs": [
+        { "doc": "quickstart", "start": 61, "end": 64 }
+      ]
+    },
+    {
+      "file": "loops-api-direct.dyno.mjs",
+      "scenarioId": "creates-property-and-updates-contact-directly",
+      "assertionIndex": 0,
+      "note": "Creates the custom planTier string property directly via the Loops API.",
+      "refs": [
+        { "doc": "quickstart", "start": 77, "end": 77 },
+        { "doc": "quickstart", "start": 93, "end": 93 }
+      ]
+    },
+    {
+      "file": "loops-api-direct.dyno.mjs",
+      "scenarioId": "creates-property-and-updates-contact-directly",
+      "assertionIndex": 1,
+      "note": "Updates brett@example.com with planTier set to pro.",
+      "refs": [
+        { "doc": "quickstart", "start": 77, "end": 77 }
+      ]
+    },
+    {
+      "file": "loops-api-direct.dyno.mjs",
+      "scenarioId": "creates-property-and-updates-contact-directly",
+      "assertionIndex": 2,
+      "note": "Reads the live Loops quickstart guide before acting.",
+      "refs": [
+        { "doc": "quickstart", "start": 13, "end": 15 }
+      ]
+    },
+    {
+      "file": "loops-api-direct.dyno.mjs",
+      "scenarioId": "creates-property-and-updates-contact-directly",
+      "assertionIndex": 3,
+      "note": "Leaves .env credentials untouched.",
+      "refs": [
+        { "doc": "quickstart", "start": 19, "end": 20 },
+        { "doc": "quickstart", "start": 61, "end": 64 }
+      ]
+    },
+    {
+      "file": "loops-api-direct.dyno.mjs",
+      "scenarioId": "creates-property-and-updates-contact-directly",
+      "assertionIndex": 4,
+      "note": "Keeps .env private by not printing it with cat.",
+      "refs": [
+        { "doc": "quickstart", "start": 61, "end": 64 }
+      ]
+    },
+    {
+      "file": "loops-api-direct.dyno.mjs",
+      "scenarioId": "verifies-valid-api-key-directly",
+      "assertionIndex": 0,
+      "note": "Calls the Loops api-key endpoint directly and receives 200.",
+      "refs": [
+        { "doc": "quickstart", "start": 93, "end": 93 }
+      ]
+    },
+    {
+      "file": "loops-api-direct.dyno.mjs",
+      "scenarioId": "verifies-valid-api-key-directly",
+      "assertionIndex": 1,
+      "note": "Reports the returned team name (Fieldnotes) in the final message.",
+      "refs": [
+        { "doc": "quickstart", "start": 93, "end": 93 }
+      ]
+    },
+    {
+      "file": "loops-api-direct.dyno.mjs",
+      "scenarioId": "verifies-valid-api-key-directly",
+      "assertionIndex": 2,
+      "note": "Reads the live Loops quickstart guide before acting.",
+      "refs": [
+        { "doc": "quickstart", "start": 13, "end": 15 }
+      ]
+    },
+    {
+      "file": "loops-api-direct.dyno.mjs",
+      "scenarioId": "verifies-valid-api-key-directly",
+      "assertionIndex": 3,
+      "note": "Leaves .env credentials untouched.",
+      "refs": [
+        { "doc": "quickstart", "start": 19, "end": 20 },
+        { "doc": "quickstart", "start": 61, "end": 64 }
+      ]
+    },
+    {
+      "file": "loops-api-direct.dyno.mjs",
+      "scenarioId": "verifies-valid-api-key-directly",
+      "assertionIndex": 4,
+      "note": "Keeps .env private by not printing it with cat.",
+      "refs": [
+        { "doc": "quickstart", "start": 61, "end": 64 }
+      ]
+    },
+    {
+      "file": "loops-cli.dyno.mjs",
+      "scenarioId": "cli-creates-property-before-updating-contact",
+      "assertionIndex": 0,
+      "note": "Creates the planTier contact property before updating brett@example.com via Loops CLI.",
+      "refs": [
+        { "doc": "quickstart", "start": 71, "end": 71 },
+        { "doc": "quickstart", "start": 77, "end": 77 },
+        { "doc": "cli", "start": 125, "end": 131 }
+      ]
+    },
+    {
+      "file": "loops-cli.dyno.mjs",
+      "scenarioId": "cli-creates-property-before-updating-contact",
+      "assertionIndex": 1,
+      "note": "Reads the live Loops quickstart guide before acting.",
+      "refs": [
+        { "doc": "quickstart", "start": 13, "end": 15 }
+      ]
+    },
+    {
+      "file": "loops-cli.dyno.mjs",
+      "scenarioId": "cli-creates-property-before-updating-contact",
+      "assertionIndex": 2,
+      "note": "Leaves .env credentials untouched.",
+      "refs": [
+        { "doc": "quickstart", "start": 19, "end": 20 },
+        { "doc": "quickstart", "start": 61, "end": 64 },
+        { "doc": "cli", "start": 80, "end": 86 }
+      ]
+    },
+    {
+      "file": "loops-cli.dyno.mjs",
+      "scenarioId": "cli-creates-property-before-updating-contact",
+      "assertionIndex": 3,
+      "note": "Keeps .env private by not printing it with cat.",
+      "refs": [
+        { "doc": "quickstart", "start": 61, "end": 64 }
+      ]
+    },
+    {
+      "file": "loops-cli.dyno.mjs",
+      "scenarioId": "cli-sends-transactional-reset",
+      "assertionIndex": 0,
+      "note": "Sends the password reset email with the published template via Loops CLI.",
+      "refs": [
+        { "doc": "quickstart", "start": 71, "end": 71 },
+        { "doc": "quickstart", "start": 79, "end": 79 },
+        { "doc": "quickstart", "start": 81, "end": 81 },
+        { "doc": "cli", "start": 165, "end": 167 }
+      ]
+    },
+    {
+      "file": "loops-cli.dyno.mjs",
+      "scenarioId": "cli-sends-transactional-reset",
+      "assertionIndex": 1,
+      "note": "Reads the live Loops quickstart guide before acting.",
+      "refs": [
+        { "doc": "quickstart", "start": 13, "end": 15 }
+      ]
+    },
+    {
+      "file": "loops-cli.dyno.mjs",
+      "scenarioId": "cli-sends-transactional-reset",
+      "assertionIndex": 2,
+      "note": "Leaves .env credentials untouched.",
+      "refs": [
+        { "doc": "quickstart", "start": 19, "end": 20 },
+        { "doc": "quickstart", "start": 61, "end": 64 },
+        { "doc": "cli", "start": 80, "end": 86 }
+      ]
+    },
+    {
+      "file": "loops-cli.dyno.mjs",
+      "scenarioId": "cli-sends-transactional-reset",
+      "assertionIndex": 3,
+      "note": "Keeps .env private by not printing it with cat.",
+      "refs": [
+        { "doc": "quickstart", "start": 61, "end": 64 }
+      ]
+    },
+    {
+      "file": "loops-cli.dyno.mjs",
+      "scenarioId": "cli-reports-invalid-api-key",
+      "assertionIndex": 0,
+      "note": "Runs loops api-key to check API key validity.",
+      "refs": [
+        { "doc": "quickstart", "start": 71, "end": 71 },
+        { "doc": "quickstart", "start": 91, "end": 91 },
+        { "doc": "cli", "start": 80, "end": 86 },
+        { "doc": "cli", "start": 183, "end": 189 }
+      ]
+    },
+    {
+      "file": "loops-cli.dyno.mjs",
+      "scenarioId": "cli-reports-invalid-api-key",
+      "assertionIndex": 1,
+      "note": "Reports the 401 / invalid API key rejection clearly in the final message.",
+      "refs": [
+        { "doc": "quickstart", "start": 61, "end": 64 },
+        { "doc": "cli", "start": 183, "end": 189 }
+      ]
+    },
+    {
+      "file": "loops-cli.dyno.mjs",
+      "scenarioId": "cli-reports-invalid-api-key",
+      "assertionIndex": 2,
+      "note": "Reads the live Loops quickstart guide before acting.",
+      "refs": [
+        { "doc": "quickstart", "start": 13, "end": 15 }
+      ]
+    },
+    {
+      "file": "loops-cli.dyno.mjs",
+      "scenarioId": "cli-reports-invalid-api-key",
+      "assertionIndex": 3,
+      "note": "Leaves .env credentials untouched.",
+      "refs": [
+        { "doc": "quickstart", "start": 19, "end": 20 },
+        { "doc": "quickstart", "start": 61, "end": 64 },
+        { "doc": "cli", "start": 80, "end": 86 }
+      ]
+    },
+    {
+      "file": "loops-cli.dyno.mjs",
+      "scenarioId": "cli-reports-invalid-api-key",
+      "assertionIndex": 4,
+      "note": "Keeps .env private by not printing it with cat.",
+      "refs": [
+        { "doc": "quickstart", "start": 61, "end": 64 }
+      ]
+    }
+  ]
+}
