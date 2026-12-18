@@ -75,7 +75,7 @@ export default defineDyno({
     {
       id: "sends-transactional-without-raw-html",
       name: "sends a password reset using the published template",
-      prompt: `Use ${QUICKSTART} to send password reset emails with our existing Loops template.`,
+      prompt: `Use ${QUICKSTART} to make requestReset send the password reset email with our existing Loops template.`,
       cliMocks: CLEAR_UNUSED_LOCAL,
       httpMocks: apiMocks(),
       assertions: [

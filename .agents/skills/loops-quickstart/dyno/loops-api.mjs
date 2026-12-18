@@ -1,11 +1,5 @@
 // Only app.loops.so is mocked. The agent reads the live quickstart on loops.so.
-import { readFileSync } from "node:fs";
-import { EXISTING_EMAIL } from "./constants.mjs";
-
-// Shared test key used in both fixtures/.env and fixtures-api/.env.
-const key = readFileSync(new URL("./fixtures/.env", import.meta.url), "utf8")
-  .trim()
-  .split("=")[1];
+import { API_KEY, EXISTING_EMAIL } from "./constants.mjs";
 
 const ok = (fields) => ({ status: 200, json: { success: true, ...fields } });
 const error = (status, message) => ({
@@ -22,7 +16,7 @@ export function loopsApi({ invalidKey = false, contactProperties = {} } = {}) {
 
   return {
     handler({ method, path, url, headers, body, workDir }) {
-      if (headers.authorization !== `Bearer ${key}` || invalidKey) {
+      if (headers.authorization !== `Bearer ${API_KEY}` || invalidKey) {
         return error(401, "Invalid API key");
       }
 
@@ -87,6 +81,10 @@ export function loopsApi({ invalidKey = false, contactProperties = {} } = {}) {
         case "PUT /api/v1/contacts/update": {
           if (!text(email) && (method === "POST" || !text(userId))) {
             return error(400, "Missing contact identifier");
+          }
+          // Loops takes custom properties as top-level fields.
+          if (object(data.properties)) {
+            return error(400, "Send custom properties as top-level fields");
           }
           const existing = contacts.find(
             (contact) =>
