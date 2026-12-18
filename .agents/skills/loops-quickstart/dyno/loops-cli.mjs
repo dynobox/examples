@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { EXISTING_EMAIL } from "./constants.mjs";
 
 const EXPECTED_KEY = readFileSync(
-  new URL("./fixtures/.env", import.meta.url),
+  new URL("./fixtures-api/.env", import.meta.url),
   "utf8",
 )
   .trim()
@@ -314,7 +314,9 @@ export function loopsCli({ invalidKey = false, contactProperties = {} } = {}) {
       ) {
         const transactionalId = cmd === "send" ? sub : third;
         const email = getFlag(flags, "--email", "-e");
-        const addToAudience = Boolean(getFlag(flags, "--add-to-audience", "-a"));
+        const addToAudienceFlag = getFlag(flags, "--add-to-audience", "-a");
+        const addToAudience =
+          addToAudienceFlag === true || addToAudienceFlag === "true";
         const vars = parseKeyValues([
           ...(multi.get("--var") ?? []),
           ...(multi.get("-v") ?? []),

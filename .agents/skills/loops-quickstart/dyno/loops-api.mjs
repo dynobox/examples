@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { EXISTING_EMAIL } from "./constants.mjs";
 
+// Shared test key used in both fixtures/.env and fixtures-api/.env.
 const key = readFileSync(new URL("./fixtures/.env", import.meta.url), "utf8")
   .trim()
   .split("=")[1];
@@ -104,6 +105,11 @@ export function loopsApi({ invalidKey = false, contactProperties = {} } = {}) {
           const contact = existing ?? { id: `contact_${contacts.length + 1}` };
           if (text(email)) contact.email = email;
           if (text(userId)) contact.userId = userId;
+          for (const [field, value] of Object.entries(data)) {
+            if (field !== "email" && field !== "userId") {
+              contact[field] = value;
+            }
+          }
           if (!existing) contacts.push(contact);
           return ok({ id: contact.id });
         }
@@ -135,3 +141,5 @@ export function loopsApi({ invalidKey = false, contactProperties = {} } = {}) {
     },
   };
 }
+
+export const apiMocks = (options) => ({ "app.loops.so": loopsApi(options) });

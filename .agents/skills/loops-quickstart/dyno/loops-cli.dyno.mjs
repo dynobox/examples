@@ -19,6 +19,7 @@ import {
 import { loopsCli } from "./loops-cli.mjs";
 
 const cli = (options) => ({ ...CLEAR_UNUSED_LOCAL, loops: loopsCli(options) });
+const existingEmailPattern = new RegExp(EXISTING_EMAIL.replaceAll(".", "\\."));
 
 export default defineDyno({
   name: "[loops-quickstart] uses the Loops CLI",
@@ -41,7 +42,7 @@ export default defineDyno({
             }),
             command.called("loops", {
               argsInOrder: ["contacts", "update"],
-              argsMatching: [/brett@example\.com/],
+              argsMatching: [existingEmailPattern],
             }),
           ]),
           "creates planTier before updating brett@example.com",
@@ -60,11 +61,17 @@ export default defineDyno({
           anyOf([
             command.called("loops", {
               argsInOrder: ["transactional", "send", TRANSACTIONAL_ID],
-              argsMatching: [/sam@example\.com/],
+              argsMatching: [
+                /sam@example\.com/,
+                /^(--add-to-audience|-a)(=true)?$/,
+              ],
             }),
             command.called("loops", {
               argsInOrder: ["send", TRANSACTIONAL_ID],
-              argsMatching: [/sam@example\.com/],
+              argsMatching: [
+                /sam@example\.com/,
+                /^(--add-to-audience|-a)(=true)?$/,
+              ],
             }),
           ]),
           "sends the password reset via loops CLI",

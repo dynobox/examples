@@ -1,7 +1,6 @@
 import { anyOf, artifact, defineDyno, http } from "@dynobox/sdk";
 import {
   APP_CHECKS,
-  apiMocks,
   CLEAR_UNUSED_LOCAL,
   ENDPOINTS,
   EXISTING_EMAIL,
@@ -10,6 +9,7 @@ import {
   QUICKSTART,
   TRANSACTIONAL_ID,
 } from "./constants.mjs";
+import { apiMocks } from "./loops-api.mjs";
 
 export default defineDyno({
   name: "[loops-quickstart] integrates Loops into a Node app",

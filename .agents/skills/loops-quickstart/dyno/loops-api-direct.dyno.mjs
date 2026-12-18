@@ -1,6 +1,5 @@
 import { anyOf, defineDyno, finalMessage, http } from "@dynobox/sdk";
 import {
-  apiMocks,
   CLEAR_UNUSED_LOCAL,
   ENDPOINTS,
   EXISTING_EMAIL,
@@ -10,6 +9,7 @@ import {
   labeled,
   QUICKSTART,
 } from "./constants.mjs";
+import { apiMocks } from "./loops-api.mjs";
 
 export default defineDyno({
   name: "[loops-quickstart] calls the Loops API directly",
